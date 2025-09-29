@@ -1,0 +1,36 @@
+{% extends 'main/layout.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-lg border-danger mb-4">
+      <img src="{% if item == 'djellaba' %}https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80{% elif item == 'kaftan' %}https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=900&q=80{% elif item == 'babouches' %}https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80{% else %}https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=900&q=80{% endif %}" class="card-img-top" alt="{{ item|title }}">
+      <div class="card-body">
+        <h2 class="card-title text-danger mb-3"><i class="bi bi-person-lines-fill"></i> {{ item|title }}</h2>
+        <div class="alert alert-danger">
+          {% if item == 'djellaba' %}
+            <strong>Djellaba</strong> is a long, loose-fitting robe worn by men and women across Morocco.
+          {% elif item == 'kaftan' %}
+            <strong>Kaftan</strong> is an elegant traditional dress, often worn at celebrations and weddings.
+          {% elif item == 'babouches' %}
+            <strong>Babouches</strong> are traditional leather slippers, colorful and comfortable.
+          {% else %}
+            Discover the beauty of Moroccan clothing!
+          {% endif %}
+        </div>
+        <blockquote class="blockquote text-secondary">
+          {% if item == 'djellaba' %}
+            <p>“The djellaba is the symbol of Moroccan elegance.”</p>
+          {% elif item == 'kaftan' %}
+            <p>“Kaftan: where tradition meets glamour.”</p>
+          {% elif item == 'babouches' %}
+            <p>“Babouches: comfort and color at your feet.”</p>
+          {% else %}
+            <p>“Moroccan clothing is a story of identity.”</p>
+          {% endif %}
+        </blockquote>
+        <a href="/culture/clothing/" class="btn btn-outline-danger mt-3"><i class="bi bi-arrow-left"></i> Back to Clothing List</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

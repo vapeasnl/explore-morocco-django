@@ -1,0 +1,10 @@
+{% extends 'main/layout.html' %}
+{% block content %}
+<h2>Add Comment</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn btn-success">Add Comment</button>
+  <a href="/blog/" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

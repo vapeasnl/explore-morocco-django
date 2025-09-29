@@ -1,0 +1,44 @@
+{% extends 'main/layout.html' %}
+{% load widget_tweaks %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-lg border-primary">
+      <div class="card-header bg-primary text-white text-center">
+        <h2><i class="bi bi-box-arrow-in-right"></i> Login</h2>
+      </div>
+      <div class="card-body">
+        <form method="post">
+          {% csrf_token %}
+          {% if form.errors %}
+            <div class="alert alert-danger">
+              <ul class="mb-0">
+                {% for field in form %}
+                  {% for error in field.errors %}
+                    <li>{{ error }}</li>
+                  {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                  <li>{{ error }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+          <div class="mb-3">
+            <label for="id_username" class="form-label"><i class="bi bi-person"></i> Username</label>
+            {{ form.username|add_class:'form-control' }}
+          </div>
+          <div class="mb-3">
+            <label for="id_password" class="form-label"><i class="bi bi-lock"></i> Password</label>
+            {{ form.password|add_class:'form-control' }}
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+        <div class="mt-3 text-center">
+          <span>Don't have an account? <a href="/accounts/register/">Register</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

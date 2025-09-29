@@ -1,0 +1,41 @@
+{% extends 'main/layout.html' %}
+{% block content %}
+<h2 class="mb-4 text-center">Gallery</h2>
+<div class="row mb-4">
+	<div class="col-12 text-end">
+		{% if user.is_authenticated %}
+			<a href="/gallery/add/" class="btn btn-success">Add Your Photo</a>
+		{% endif %}
+	</div>
+</div>
+<div class="row g-4">
+		{% if photos %}
+			{% for photo in photos %}
+				<div class="col-md-4">
+					<div class="card h-100 shadow-sm">
+						<img src="{{ photo.image.url }}" class="card-img-top" alt="{{ photo.title }}">
+						<div class="card-body">
+							<h5 class="card-title">{{ photo.title }}</h5>
+							<p class="card-text">{{ photo.description }}</p>
+							<p class="card-text"><small class="text-muted">By {{ photo.user.username }}{% if photo.city %} in {{ photo.city }}{% endif %}</small></p>
+							{% if user.is_staff or user.is_superuser or user == photo.user %}
+								<a href="/gallery/{{ photo.id }}/edit/" class="btn btn-primary btn-sm">Edit</a>
+								<a href="/gallery/{{ photo.id }}/delete/" class="btn btn-danger btn-sm">Delete</a>
+							{% endif %}
+						</div>
+					</div>
+				</div>
+			{% endfor %}
+		{% else %}
+			<div class="col-md-4 mx-auto">
+				<div class="card h-100 shadow-sm border-primary">
+					<img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Default Morocco">
+					<div class="card-body">
+						<h5 class="card-title">Welcome to the Gallery!</h5>
+						<p class="card-text">No user photos yet. Be the first to share your Moroccan adventure!</p>
+					</div>
+				</div>
+			</div>
+		{% endif %}
+</div>
+{% endblock %}

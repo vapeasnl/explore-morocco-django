@@ -1,0 +1,175 @@
+{% extends 'main/layout.html' %}
+{% block content %}
+<h2 class="mb-4 text-center">Moroccan Culture</h2>
+<ul class="nav nav-tabs mb-4 justify-content-center" id="cultureTabs" role="tablist">
+	<li class="nav-item" role="presentation">
+		<button class="nav-link active" id="music-tab" data-bs-toggle="tab" data-bs-target="#music" type="button" role="tab">Music</button>
+	</li>
+	<li class="nav-item" role="presentation">
+		<button class="nav-link" id="cuisine-tab" data-bs-toggle="tab" data-bs-target="#cuisine" type="button" role="tab">Cuisine</button>
+	</li>
+	<li class="nav-item" role="presentation">
+		<button class="nav-link" id="tradition-tab" data-bs-toggle="tab" data-bs-target="#tradition" type="button" role="tab">Tradition</button>
+	</li>
+	<li class="nav-item" role="presentation">
+		<button class="nav-link" id="clothing-tab" data-bs-toggle="tab" data-bs-target="#clothing" type="button" role="tab">Clothing</button>
+	</li>
+</ul>
+<div class="tab-content bg-light p-4 rounded shadow-sm" id="cultureTabsContent">
+	<div class="tab-pane fade show active" id="music" role="tabpanel">
+		<div class="row g-4">
+			<div class="col-md-6 col-lg-4">
+				<a href="/culture/music/" class="text-decoration-none text-dark">
+					<div class="card h-100 shadow-sm border-primary">
+						<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Gnaoua">
+						<div class="card-body">
+							<h4 class="card-title text-primary">Gnaoua</h4>
+							<p class="card-text">Spiritual music with African roots, celebrated in Essaouira.</p>
+						</div>
+					</div>
+				</a>
+			</div>
+			<div class="col-md-6 col-lg-4">
+				<a href="/culture/music/andalusian/" class="text-decoration-none text-dark">
+					<div class="card h-100 shadow-sm border-primary">
+						<img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Andalusian">
+						<div class="card-body">
+							<h4 class="card-title text-primary">Andalusian</h4>
+							<p class="card-text">Classical music from the north, especially Tetouan and Fes.</p>
+						</div>
+					</div>
+				</a>
+			</div>
+			<div class="col-md-6 col-lg-4">
+				<a href="/culture/music/chaabi/" class="text-decoration-none text-dark">
+					<div class="card h-100 shadow-sm border-primary">
+						<img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Chaabi">
+						<div class="card-body">
+							<h4 class="card-title text-primary">Chaabi</h4>
+							<p class="card-text">Popular folk music played at weddings and celebrations.</p>
+						</div>
+					</div>
+				</a>
+			</div>
+		</div>
+	</div>
+	<div class="tab-pane fade" id="cuisine" role="tabpanel">
+		<div class="row g-4">
+			<div class="col-md-6 col-lg-4">
+				<a href="/culture/cuisine/tagine/" class="text-decoration-none text-dark">
+					<div class="card h-100 shadow-sm border-success">
+						<img src="https://images.unsplash.com/photo-1502741338009-cac2772e18bc?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Tagine">
+						<div class="card-body">
+							<h4 class="card-title text-success">Tagine</h4>
+							<p class="card-text">Iconic slow-cooked Moroccan stew, rich in spices and flavors.</p>
+						</div>
+					</div>
+				</a>
+			</div>
+			<div class="col-md-6 col-lg-4">
+				<a href="/culture/cuisine/couscous/" class="text-decoration-none text-dark">
+					<div class="card h-100 shadow-sm border-success">
+						<img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Couscous">
+						<div class="card-body">
+							<h4 class="card-title text-success">Couscous</h4>
+							<p class="card-text">Traditional Friday meal, steamed semolina with vegetables and meat.</p>
+						</div>
+					</div>
+				</a>
+			</div>
+			<div class="col-md-6 col-lg-4">
+				<a href="/culture/cuisine/mint-tea/" class="text-decoration-none text-dark">
+					<div class="card h-100 shadow-sm border-success">
+						<img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Mint Tea">
+						<div class="card-body">
+							<h4 class="card-title text-success">Mint Tea</h4>
+							<p class="card-text">The symbol of Moroccan hospitality, sweet and refreshing.</p>
+						</div>
+					</div>
+				</a>
+			</div>
+		</div>
+	</div>
+	<div class="tab-pane fade" id="tradition" role="tabpanel">
+		<div class="row g-4">
+			<div class="col-md-6 col-lg-4">
+				<a href="/culture/tradition/fantasia/" class="text-decoration-none text-dark">
+					<div class="card h-100 shadow-sm border-warning">
+						<img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Fantasia">
+						<div class="card-body">
+							<h4 class="card-title text-warning">Fantasia</h4>
+							<p class="card-text">Traditional horse-riding show, a symbol of Moroccan heritage.</p>
+						</div>
+					</div>
+				</a>
+			</div>
+			<div class="col-md-6 col-lg-4">
+				<a href="/culture/tradition/henna/" class="text-decoration-none text-dark">
+					<div class="card h-100 shadow-sm border-warning">
+						<img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Henna">
+						<div class="card-body">
+							<h4 class="card-title text-warning">Henna</h4>
+							<p class="card-text">Art of body painting, especially for weddings and celebrations.</p>
+						</div>
+					</div>
+				</a>
+			</div>
+			<div class="col-md-6 col-lg-4">
+				<a href="/culture/tradition/hammam/" class="text-decoration-none text-dark">
+					<div class="card h-100 shadow-sm border-warning">
+						<img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Hammam">
+						<div class="card-body">
+							<h4 class="card-title text-warning">Hammam</h4>
+							<p class="card-text">Traditional public bath, a place for relaxation and socializing.</p>
+						</div>
+					</div>
+				</a>
+			</div>
+		</div>
+	</div>
+	<div class="tab-pane fade" id="clothing" role="tabpanel">
+		<div class="row g-4">
+			<div class="col-md-6 col-lg-4">
+				<a href="/culture/clothing/djellaba/" class="text-decoration-none text-dark">
+					<div class="card h-100 shadow-sm border-danger">
+						<img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Djellaba">
+						<div class="card-body">
+							<h4 class="card-title text-danger">Djellaba</h4>
+							<p class="card-text">Long, loose-fitting robe worn by men and women across Morocco.</p>
+						</div>
+					</div>
+				</a>
+			</div>
+			<div class="col-md-6 col-lg-4">
+				<a href="/culture/clothing/kaftan/" class="text-decoration-none text-dark">
+					<div class="card h-100 shadow-sm border-danger">
+						<img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Kaftan">
+						<div class="card-body">
+							<h4 class="card-title text-danger">Kaftan</h4>
+							<p class="card-text">Elegant traditional dress, often worn at celebrations and weddings.</p>
+						</div>
+					</div>
+				</a>
+			</div>
+			<div class="col-md-6 col-lg-4">
+				<a href="/culture/clothing/babouches/" class="text-decoration-none text-dark">
+					<div class="card h-100 shadow-sm border-danger">
+						<img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Babouches">
+						<div class="card-body">
+							<h4 class="card-title text-danger">Babouches</h4>
+							<p class="card-text">Traditional leather slippers, colorful and comfortable.</p>
+						</div>
+					</div>
+				</a>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="row mt-4">
+	<div class="col-12">
+		<div class="alert alert-info text-center" role="alert">
+			Morocco’s culture is a blend of Arab, Berber, African, and European influences, making it truly unique.
+		</div>
+	</div>
+</div>
+{% endblock %}

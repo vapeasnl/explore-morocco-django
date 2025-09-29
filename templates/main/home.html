@@ -1,0 +1,132 @@
+{% extends 'main/layout.html' %}
+{% block content %}
+<div class="hero mb-5">
+  <h1>Explore Morocco</h1>
+  <p class="lead">Discover the beauty, culture, and destinations of Morocco.</p>
+</div>
+<div class="row g-4 mb-4">
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Sahara Desert">
+      <div class="card-body">
+        <h5 class="card-title">Sahara Desert</h5>
+        <p class="card-text">Experience the magic of the Sahara, with its golden dunes, camel rides, and unforgettable sunsets.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Marrakech">
+      <div class="card-body">
+        <h5 class="card-title">Marrakech</h5>
+        <p class="card-text">Visit the vibrant city of Marrakech, famous for its souks, palaces, gardens, and rich history.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Chefchaouen">
+      <div class="card-body">
+        <h5 class="card-title">Chefchaouen</h5>
+        <p class="card-text">Explore the blue city of Chefchaouen, nestled in the Rif Mountains, known for its stunning blue-washed streets.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row mb-4">
+  <div class="col-md-6">
+    <div class="card h-100 border-0 bg-light shadow-sm">
+      <div class="card-body">
+        <h4 class="card-title">Why Visit Morocco?</h4>
+        <ul>
+          <li>Rich and diverse culture</li>
+          <li>Delicious cuisine and spices</li>
+          <li>Historic cities and architecture</li>
+          <li>Stunning landscapes: mountains, desert, and coast</li>
+          <li>Warm hospitality</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card h-100 border-0 bg-light shadow-sm">
+      <div class="card-body">
+        <h4 class="card-title">Quick Facts</h4>
+        <ul>
+          <li><strong>Capital:</strong> Rabat</li>
+          <li><strong>Largest City:</strong> Casablanca</li>
+          <li><strong>Official Languages:</strong> Arabic, Berber</li>
+          <li><strong>Currency:</strong> Moroccan Dirham (MAD)</li>
+          <li><strong>Population:</strong> ~37 million</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="text-center mt-5">
+  <a href="/destinations/" class="btn btn-primary btn-lg">Start Exploring Destinations</a>
+</div>
+<div class="row mt-5">
+  <div class="col-lg-6 mb-4">
+    <div class="card h-100 border-0 shadow-sm">
+      <div class="card-body">
+        <h4 class="card-title">Travel Tips</h4>
+        <ul>
+          <li>Best time to visit: Spring (March-May) and Fall (September-November)</li>
+          <li>Try local foods like tagine, couscous, and mint tea</li>
+          <li>Respect local customs and dress modestly in rural areas</li>
+          <li>Learn a few words in Arabic or French for a warmer welcome</li>
+          <li>Negotiate prices in souks and markets</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6 mb-4">
+    <div class="card h-100 border-0 shadow-sm">
+      <div class="card-body">
+        <h4 class="card-title">Featured Video</h4>
+        <div class="ratio ratio-16x9">
+          <iframe src="https://www.youtube.com/embed/2x6b7VbA9i4" title="Discover Morocco" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="row mt-5">
+  <div class="col-12">
+    <h4 class="mb-4 text-center">What Travelers Say</h4>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <blockquote class="blockquote mb-0">
+              <p>"Morocco is a feast for the senses! The colors, the smells, the people—unforgettable."</p>
+              <footer class="blockquote-footer">Anna, Germany</footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <blockquote class="blockquote mb-0">
+              <p>"The Sahara night sky is the most beautiful thing I've ever seen."</p>
+              <footer class="blockquote-footer">James, UK</footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card border-0 shadow-sm h-100">
+          <div class="card-body">
+            <blockquote class="blockquote mb-0">
+              <p>"Chefchaouen's blue streets are magical. I can't wait to return!"</p>
+              <footer class="blockquote-footer">Fatima, Canada</footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

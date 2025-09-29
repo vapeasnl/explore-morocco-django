@@ -1,0 +1,39 @@
+{% extends 'main/layout.html' %}
+{% block content %}
+<h2>{{ post.title }}</h2>
+<p class="text-muted">by {{ post.author.username }} on {{ post.created_at|date:"Y-m-d H:i" }}</p>
+<p>{{ post.content }}</p>
+<p>
+  <form method="post" action="/blog/{{ post.pk }}/like/">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-outline-primary btn-sm">{% if is_liked %}Unlike{% else %}Like{% endif %} ({{ post.likes.count }})</button>
+  </form>
+</p>
+{% if user == post.author %}
+  <a href="/blog/{{ post.pk }}/edit/" class="btn btn-primary btn-sm">Edit</a>
+  <a href="/blog/{{ post.pk }}/delete/" class="btn btn-danger btn-sm">Delete</a>
+{% endif %}
+<hr>
+<h4>Comments ({{ post.comments.count }})</h4>
+<ul class="list-group mb-3">
+  {% for comment in comments %}
+    <li class="list-group-item">
+      <strong>{{ comment.author.username }}</strong> <span class="text-muted">{{ comment.created_at|date:"Y-m-d H:i" }}</span>
+      <p>{{ comment.content }}</p>
+    </li>
+  {% empty %}
+    <li class="list-group-item">No comments yet.</li>
+  {% endfor %}
+</ul>
+{% if user.is_authenticated %}
+  <form method="post" action="/blog/{{ post.pk }}/comment/">
+    {% csrf_token %}
+    <div class="mb-3">
+      <textarea name="content" class="form-control" rows="2" placeholder="Add a comment..."></textarea>
+    </div>
+    <button type="submit" class="btn btn-success btn-sm">Comment</button>
+  </form>
+{% else %}
+  <p><a href="/accounts/login/">Login</a> to comment.</p>
+{% endif %}
+{% endblock %}

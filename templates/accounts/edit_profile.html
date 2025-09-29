@@ -1,0 +1,19 @@
+{% extends 'main/layout.html' %}
+{% block content %}
+<h2>Edit Profile</h2>
+<form method="post">
+  {% csrf_token %}
+  <div class="row">
+    <div class="col-md-6">
+      <h5>Account Info</h5>
+      {{ user_form.as_p }}
+    </div>
+    <div class="col-md-6">
+      <h5>Profile Info</h5>
+      {{ profile_form.as_p }}
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary mt-3">Save Changes</button>
+  <a href="/profile/" class="btn btn-secondary mt-3">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'main/layout.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card shadow border-success">
+      <div class="card-header bg-success text-white">
+        <h3 class="mb-0">{{ action }} Event</h3>
+      </div>
+      <div class="card-body">
+        <form method="post">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <div class="d-flex justify-content-between mt-3">
+            <button type="submit" class="btn btn-success"><i class="bi bi-check-circle"></i> {{ action }}</button>
+            <a href="/events/" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

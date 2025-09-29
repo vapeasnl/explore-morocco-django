@@ -1,0 +1,36 @@
+{% extends 'main/layout.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-lg border-warning mb-4">
+      <img src="{% if theme == 'fantasia' %}https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=900&q=80{% elif theme == 'henna' %}https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=900&q=80{% elif theme == 'hammam' %}https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80{% else %}https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80{% endif %}" class="card-img-top" alt="{{ theme|title }}">
+      <div class="card-body">
+        <h2 class="card-title text-warning mb-3"><i class="bi bi-stars"></i> {{ theme|title }}</h2>
+        <div class="alert alert-warning">
+          {% if theme == 'fantasia' %}
+            <strong>Fantasia</strong> is a traditional horse-riding show, a symbol of Moroccan heritage and bravery.
+          {% elif theme == 'henna' %}
+            <strong>Henna</strong> is the art of body painting, especially for weddings and celebrations.
+          {% elif theme == 'hammam' %}
+            <strong>Hammam</strong> is the traditional public bath, a place for relaxation and socializing.
+          {% else %}
+            Discover the richness of Moroccan traditions!
+          {% endif %}
+        </div>
+        <blockquote class="blockquote text-secondary">
+          {% if theme == 'fantasia' %}
+            <p>“Fantasia is the poetry of powder and horses.”</p>
+          {% elif theme == 'henna' %}
+            <p>“Henna is the flower of celebration.”</p>
+          {% elif theme == 'hammam' %}
+            <p>“Hammam is where the soul is cleansed.”</p>
+          {% else %}
+            <p>“Moroccan traditions are a living heritage.”</p>
+          {% endif %}
+        </blockquote>
+        <a href="/culture/tradition/" class="btn btn-outline-warning mt-3"><i class="bi bi-arrow-left"></i> Back to Tradition List</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'main/layout.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-lg border-success mb-4">
+      <img src="{% if dish == 'tagine' %}https://images.unsplash.com/photo-1502741338009-cac2772e18bc?auto=format&fit=crop&w=900&q=80{% elif dish == 'couscous' %}https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=900&q=80{% elif dish == 'mint-tea' %}https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80{% else %}https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=900&q=80{% endif %}" class="card-img-top" alt="{{ dish|title }}">
+      <div class="card-body">
+        <h2 class="card-title text-success mb-3"><i class="bi bi-egg-fried"></i> {{ dish|title }}</h2>
+        <div class="alert alert-success">
+          {% if dish == 'tagine' %}
+            <strong>Tagine</strong> is an iconic slow-cooked Moroccan stew, rich in spices and flavors, cooked in a conical clay pot.
+          {% elif dish == 'couscous' %}
+            <strong>Couscous</strong> is the traditional Friday meal, steamed semolina with vegetables and meat, symbol of sharing.
+          {% elif dish == 'mint-tea' %}
+            <strong>Mint Tea</strong> is the symbol of Moroccan hospitality, sweet and refreshing, served everywhere.
+          {% else %}
+            Discover the diversity of Moroccan cuisine!
+          {% endif %}
+        </div>
+        <blockquote class="blockquote text-secondary">
+          {% if dish == 'tagine' %}
+            <p>“A tagine is not just a meal, it’s an experience.”</p>
+          {% elif dish == 'couscous' %}
+            <p>“Couscous brings families together every Friday.”</p>
+          {% elif dish == 'mint-tea' %}
+            <p>“Mint tea is the heart of Moroccan hospitality.”</p>
+          {% else %}
+            <p>“Moroccan cuisine is a feast for the senses.”</p>
+          {% endif %}
+        </blockquote>
+        <a href="/culture/cuisine/" class="btn btn-outline-success mt-3"><i class="bi bi-arrow-left"></i> Back to Cuisine List</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

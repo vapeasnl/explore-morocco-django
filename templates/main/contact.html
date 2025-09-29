@@ -1,0 +1,30 @@
+{% extends 'main/layout.html' %}
+{% block content %}
+<h2 class="mb-4 text-center">Contact Us</h2>
+<div class="row justify-content-center">
+	<div class="col-md-8">
+		<form method="post">
+			{% csrf_token %}
+			<div class="mb-3">
+				<label for="name" class="form-label">Name</label>
+				<input type="text" class="form-control" id="name" name="name" required>
+			</div>
+			<div class="mb-3">
+				<label for="email" class="form-label">Email</label>
+				<input type="email" class="form-control" id="email" name="email" required>
+			</div>
+			<div class="mb-3">
+				<label for="message" class="form-label">Message</label>
+				<textarea class="form-control" id="message" name="message" rows="4" required></textarea>
+			</div>
+			<button type="submit" class="btn btn-primary">Send Message</button>
+		</form>
+		<div class="mt-4">
+			<h5>Contact Information</h5>
+			<p>Email: <a href="mailto:info@explore-morocco.com">info@explore-morocco.com</a></p>
+			<p>Phone: +212 600-000000</p>
+			<p>Address: Avenue Mohammed V, Marrakech, Morocco</p>
+		</div>
+	</div>
+</div>
+{% endblock %}

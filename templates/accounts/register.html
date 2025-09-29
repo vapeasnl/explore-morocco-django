@@ -1,0 +1,76 @@
+{% extends 'main/layout.html' %}
+{% load form_tags %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-lg border-primary">
+      <div class="card-header bg-primary text-white text-center">
+        <h2><i class="bi bi-person-plus"></i> Register</h2>
+      </div>
+      <div class="card-body">
+        <form method="post">
+          {% csrf_token %}
+          {% if form.errors %}
+            <div class="alert alert-danger">
+              <ul class="mb-0">
+                {% for field in form %}
+                  {% for error in field.errors %}
+                    <li>{{ error }}</li>
+                  {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                  <li>{{ error }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+          <div class="mb-3">
+            <label for="id_username" class="form-label"><i class="bi bi-person"></i> Username</label>
+            {{ form.username|add_class:'form-control' }}
+          </div>
+          <div class="mb-3">
+            <label for="id_first_name" class="form-label"><i class="bi bi-person"></i> First Name</label>
+            {{ form.first_name|add_class:'form-control' }}
+          </div>
+          <div class="mb-3">
+            <label for="id_last_name" class="form-label"><i class="bi bi-person"></i> Last Name</label>
+            {{ form.last_name|add_class:'form-control' }}
+          </div>
+          <div class="mb-3">
+            <label for="id_email" class="form-label"><i class="bi bi-envelope"></i> Email</label>
+            {{ form.email|add_class:'form-control' }}
+          </div>
+          <div class="mb-3">
+            <label for="id_phone" class="form-label"><i class="bi bi-telephone"></i> Phone Number</label>
+            {{ form.phone|add_class:'form-control' }}
+          </div>
+          <div class="mb-3">
+            <label for="id_birth_date" class="form-label"><i class="bi bi-calendar"></i> Birth Date</label>
+            {{ form.birth_date|add_class:'form-control' }}
+          </div>
+          <div class="mb-3">
+            <label for="id_address" class="form-label"><i class="bi bi-geo-alt"></i> Postal Address</label>
+            {{ form.address|add_class:'form-control' }}
+          </div>
+          <div class="mb-3">
+            <label for="id_gender" class="form-label"><i class="bi bi-gender-ambiguous"></i> Gender</label>
+            {{ form.gender|add_class:'form-select' }}
+          </div>
+          <div class="mb-3">
+            <label for="id_password1" class="form-label"><i class="bi bi-lock"></i> Password</label>
+            {{ form.password1|add_class:'form-control' }}
+          </div>
+          <div class="mb-3">
+            <label for="id_password2" class="form-label"><i class="bi bi-lock-fill"></i> Confirm Password</label>
+            {{ form.password2|add_class:'form-control' }}
+          </div>
+          <button type="submit" class="btn btn-success w-100">Register</button>
+        </form>
+        <div class="mt-3 text-center">
+          <span>Already have an account? <a href="/accounts/login/">Login</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

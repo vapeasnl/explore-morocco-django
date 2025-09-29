@@ -1,0 +1,47 @@
+{% extends 'main/layout.html' %}
+{% block content %}
+<div class="mb-3">
+  <a href="/destinations/" class="btn btn-outline-secondary btn-lg"><strong>&larr; Back to Destinations</strong></a>
+</div>
+<div class="row mb-4">
+  <div class="col-md-6">
+    <img src="{{ city.image }}" class="img-fluid rounded shadow-sm mb-3" alt="{{ city.name }}">
+  </div>
+  <div class="col-md-6">
+    <h2>{{ city.name }}</h2>
+    <p class="lead">{{ city.description }}</p>
+    <h5>Culture</h5>
+    <p>{{ city.culture }}</p>
+    <h5>Monuments & Landmarks</h5>
+    <ul>
+      {% for m in city.monuments %}<li>{{ m }}</li>{% endfor %}
+    </ul>
+    <h5>Landscapes</h5>
+    <ul>
+      {% for l in city.landscapes %}<li>{{ l }}</li>{% endfor %}
+    </ul>
+    <h5>Places to Visit</h5>
+    <ul>
+      {% for p in city.places %}<li>{{ p }}</li>{% endfor %}
+    </ul>
+  </div>
+</div>
+{% if events %}
+  <div class="row mt-4">
+    <div class="col-12">
+      <h4>Upcoming Events in {{ city.name }}</h4>
+      <ul class="list-group">
+        {% for event in events %}
+          <li class="list-group-item">
+            <strong>{{ event.title }}</strong> - {{ event.date }}<br>
+            <span>{{ event.description }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}
+<div class="mt-4">
+  <a href="/destinations/" class="btn btn-secondary">&larr; Back to Destinations</a>
+</div>

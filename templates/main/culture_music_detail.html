@@ -1,0 +1,36 @@
+{% extends 'main/layout.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-lg border-primary mb-4">
+      <img src="{% if genre == 'andalusian' %}https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=900&q=80{% elif genre == 'gnaoua' %}https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80{% elif genre == 'chaabi' %}https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80{% else %}https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80{% endif %}" class="card-img-top" alt="{{ genre|title }}">
+      <div class="card-body">
+        <h2 class="card-title text-primary mb-3"><i class="bi bi-music-note-beamed"></i> {{ genre|title }} Music</h2>
+        <div class="alert alert-info">
+          {% if genre == 'andalusian' %}
+            <strong>Andalusian music</strong> is a classical genre from northern Morocco, especially Tetouan and Fes. It is characterized by poetic lyrics, refined melodies, and is performed with traditional instruments like the oud, violin, and qanun.
+          {% elif genre == 'gnaoua' %}
+            <strong>Gnaoua music</strong> is spiritual and hypnotic, with African roots. It is celebrated in Essaouira and features the guembri, krakebs, and call-and-response singing.
+          {% elif genre == 'chaabi' %}
+            <strong>Chaabi music</strong> is the popular folk music of Morocco, played at weddings and celebrations. It is lively, rhythmic, and brings people together.
+          {% else %}
+            Discover the diversity of Moroccan music!
+          {% endif %}
+        </div>
+        <blockquote class="blockquote text-secondary">
+          {% if genre == 'andalusian' %}
+            <p>“Andalusian music is the soul of Moroccan refinement.”</p>
+          {% elif genre == 'gnaoua' %}
+            <p>“Gnaoua is a trance, a journey, a healing.”</p>
+          {% elif genre == 'chaabi' %}
+            <p>“Chaabi is the music of the people, for the people.”</p>
+          {% else %}
+            <p>“Morocco’s music is a bridge between worlds.”</p>
+          {% endif %}
+        </blockquote>
+        <a href="/culture/music/" class="btn btn-outline-primary mt-3"><i class="bi bi-arrow-left"></i> Back to Music List</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
