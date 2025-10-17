@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.sqlite3
+venv/
+env/
+.env
+.DS_Store
+# Ignore uploaded media but keep .gitkeep
+/media/*
+!/media/.gitkeep
